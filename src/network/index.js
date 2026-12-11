@@ -32,7 +32,7 @@ export async function summarizeStandup(input) {
   const client = new OpenAI({ apiKey: OPENAI_API_KEY, dangerouslyAllowBrowser: true });
 
   const response = await client.responses.create({
-    model: 'gpt-5',
+    model: 'gpt-6.1-terra',
     instructions,
     input,
   });
