@@ -3,6 +3,7 @@ import OpenAI from 'openai';
 
 const OPENAI_API_KEY = import.meta.env.VITE_OPENAI_API_KEY;
 const GIPHY_API_KEY = import.meta.env.VITE_GIPHY_API_KEY;
+const MODEL = 'gpt-6.1-terra';
 
 export async function summarizeStandup(input) {
   const instructions = `
@@ -32,7 +33,7 @@ export async function summarizeStandup(input) {
   const client = new OpenAI({ apiKey: OPENAI_API_KEY, dangerouslyAllowBrowser: true });
 
   const response = await client.responses.create({
-    model: 'gpt-6.1-terra',
+    model: MODEL,
     instructions,
     input,
   });
@@ -78,7 +79,7 @@ export async function generateSearchQueries(input) {
   const client = new OpenAI({ apiKey: OPENAI_API_KEY, dangerouslyAllowBrowser: true });
 
   const response = await client.responses.create({
-    model: 'gpt-5',
+    model: MODEL,
     instructions,
     input,
   });
@@ -114,7 +115,7 @@ export async function generateMessageForAction(options) {
   const input = `The tone is ${tone}. The summary is: ${summary}.`;
 
   const response = await client.responses.create({
-    model: 'gpt-5',
+    model: MODEL,
     instructions,
     input,
   });
